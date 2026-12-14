@@ -17,7 +17,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self' ${supabaseOrigin} ${supabaseOrigin.replace("https://", "wss://")}`.trim(),
+  // Supabase hosts are always allowed so sign-in works even if the env file was added after start.
+  `connect-src 'self' https://*.supabase.co wss://*.supabase.co ${supabaseOrigin}`.trim(),
   "media-src 'self' blob:",
   "worker-src 'self'",
   "manifest-src 'self'",
