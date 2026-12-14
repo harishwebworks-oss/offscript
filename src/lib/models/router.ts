@@ -82,7 +82,7 @@ export function routeModel(registry: RegistryModel[], req: RoutingRequest): Rout
   const chosen = eligible[0] ?? null;
   const explanation = chosen
     ? `${chosen.displayName} for ${req.role}: ${rank(chosen.modelId) < pref.prefer.length ? `preference #${rank(chosen.modelId) + 1} for this role` : "no preferred model was eligible"}, est. $${cost(chosen).toFixed(4)}${chosen.freeTierStatus === "eligible" ? ", confirmed on the free tier" : ""}.`
-    : `No eligible model for ${req.role}. ${rejected.map((r) => `${r.modelId}: ${r.reason}`).join("; ")}`;
+    : `No eligible model for ${req.role}. ${rejected.map((r) => `${r.modelId}: ${r.reason}`).join("; ")}.`;
 
   return { model: chosen, candidates: eligible.map((m) => m.modelId), rejected, explanation };
 }
