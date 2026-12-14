@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
+import { LocalTime } from "@/components/local-time";
 import { Badge, Button, cx, Field, Notice, TextArea, TextInput } from "@/components/ui";
 import { api } from "@/lib/api-client";
 
@@ -319,7 +320,7 @@ function Team({ data, owner }: { data: SettingsData; owner: boolean }) {
                 {m.name}
                 {m.userId === data.viewer.userId ? <span className="text-ink-3"> (you)</span> : null}
               </p>
-              <p className="text-sm text-ink-3">Joined {new Date(m.joinedAt).toLocaleDateString()}</p>
+              <p className="text-sm text-ink-3">Joined <LocalTime iso={m.joinedAt} mode="date" /></p>
             </div>
             <Badge tone={m.role === "owner" ? "accent" : "neutral"}>{m.role}</Badge>
             {owner && m.role !== "owner" ? (
@@ -393,7 +394,7 @@ function Team({ data, owner }: { data: SettingsData; owner: boolean }) {
                 {openInvites.map((i) => (
                   <li key={i.id} className="flex items-center gap-3 py-2.5 text-sm">
                     <span className="min-w-0 flex-1 truncate text-ink-2">{i.email}</span>
-                    <span className="text-ink-3">expires {new Date(i.expiresAt).toLocaleDateString()}</span>
+                    <span className="text-ink-3">expires <LocalTime iso={i.expiresAt} mode="date" /></span>
                     <Button size="sm" variant="ghost" pending={pending === `rev-${i.id}`} onClick={() => run(`rev-${i.id}`, () => api(`/api/invitations/${i.id}`, { method: "DELETE" }))}>
                       Revoke
                     </Button>
@@ -476,7 +477,7 @@ function Models({ data, owner }: { data: SettingsData; owner: boolean }) {
                 </td>
                 <td className="py-3 pr-3 text-ink-2 whitespace-nowrap">
                   ${m.priceIn.toFixed(2)} in, ${m.priceOut.toFixed(2)} out
-                  <span className="block text-xs text-ink-3">checked {new Date(m.verifiedAt).toLocaleDateString()}</span>
+                  <span className="block text-xs text-ink-3">checked <LocalTime iso={m.verifiedAt} mode="date" /></span>
                 </td>
                 <td className="py-3 pr-3">
                   <div className="flex flex-col items-start gap-1">

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { LocalTime } from "@/components/local-time";
 import { Badge, Button, Notice, TextArea } from "@/components/ui";
 import { api } from "@/lib/api-client";
 import type { DecisionRow } from "@/lib/db/rows";
@@ -29,7 +30,7 @@ export function DecisionCard({ runId, decision, canAct, onChanged }: { runId: st
       <p className="flex items-center gap-2 text-sm text-ink-2">
         <Badge tone={decision.status === "approved" ? "ok" : "warn"}>{decision.status === "approved" ? "Approved" : "Changes requested"}</Badge>
         {decision.title}
-        {decision.resolved_at ? <span className="text-ink-3">{new Date(decision.resolved_at).toLocaleString()}</span> : null}
+        {decision.resolved_at ? <span className="text-ink-3"><LocalTime iso={decision.resolved_at} /></span> : null}
       </p>
     );
   }

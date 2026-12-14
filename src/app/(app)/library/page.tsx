@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LocalTime } from "@/components/local-time";
 import { Badge } from "@/components/ui";
 import { getDb, getViewer } from "@/lib/session.server";
 
@@ -74,7 +75,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-display text-lg text-ink">{p.title}</p>
                     <p className="text-sm text-ink-3">
-                      {latest ? `Version ${latest.version}` : "No versions"}, updated {new Date(p.updated_at).toLocaleDateString()}
+                      {latest ? `Version ${latest.version}` : "No versions"}, updated <LocalTime iso={p.updated_at} mode="date" />
                       {p.owner_id !== viewer.userId ? ", shared by a teammate" : ""}
                     </p>
                   </div>
