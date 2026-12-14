@@ -71,6 +71,10 @@ select test.succeeds($$insert into public.conversations (id, workspace_id, owner
 select test.succeeds($$insert into public.conversations (id, workspace_id, owner_id, title, visibility) values
   ('20000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-0000000000b2', 'shared one', 'workspace')$$,
   'member creates shared conversation');
+select test.succeeds($$insert into public.conversations (workspace_id, owner_id, title) values
+  ('10000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-0000000000b2', 'returning') returning id$$,
+  'insert ... returning works (how the app creates sessions)');
+delete from public.conversations where title = 'returning';
 select test.fails($$insert into public.conversations (workspace_id, owner_id) values
   ('10000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-0000000000b2')$$,
   'member cannot write into a foreign workspace', 'row-level security');
