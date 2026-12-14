@@ -20,7 +20,7 @@ export function setupChecklist(): SetupItem[] {
     { key: "SUPABASE_SECRET_KEY", purpose: "Supabase secret key, server only — used for invitations and bootstrap", present: has("SUPABASE_SECRET_KEY") },
     { key: "OFFSCRIPT_OWNER_EMAIL", purpose: "Email allowed to create the first workspace", present: has("OFFSCRIPT_OWNER_EMAIL") },
     { key: "OFFSCRIPT_APP_URL", purpose: "Public URL of this deployment, used in invitation links", present: has("OFFSCRIPT_APP_URL") },
-    { key: "AI_GATEWAY_API_KEY", purpose: "Vercel AI Gateway key (not needed on Vercel when OIDC is enabled)", present: has("AI_GATEWAY_API_KEY") || has("VERCEL_OIDC_TOKEN") },
+    { key: "AI_GATEWAY_API_KEY", purpose: "Vercel AI Gateway key (not needed on Vercel when OIDC is enabled)", present: aiGatewayConfigured() },
   ];
 }
 
@@ -34,5 +34,7 @@ export function readServerEnv(): ServerEnv | null {
 }
 
 export function aiGatewayConfigured(): boolean {
-  return Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN);
+  // On Vercel the OIDC token arrives per request (x-vercel-oidc-token header),
+  // not as an environment variable, so running on Vercel counts as configured.
+  return Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL === "1");
 }
