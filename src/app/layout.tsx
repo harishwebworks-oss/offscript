@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { ServiceWorker } from "@/components/pwa/service-worker";
 import "./globals.css";
@@ -31,10 +32,11 @@ const themeScript = `(function(){try{var t=localStorage.getItem('offscript-theme
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body>
+        {/* Runs before hydration so the saved theme applies without a flash. */}
+        <Script id="offscript-theme" strategy="beforeInteractive">
+          {themeScript}
+        </Script>
         {children}
         <ServiceWorker />
       </body>
